@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Links das tags</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<section class="admin">
+  <h2>Links das tags</h2>
+  <p class="hint"><a href="gravar.html" style="color:var(--accent)">Gravar direto na tag</a>. Estes links abrem só o modelo da peça. As tags dos bonecos são criadas em gravar.html, com código único. Copie o link e grave na tag. Para peça nova, copie uma linha &lt;div class="it"&gt; e troque o caminho.</p>
+  <details><summary>Heróis (4)</summary>
+    <div class="it"><span style="font-size:28px">🛡️</span><div><b>Guerreiro</b><small></small></div><a class="pill" href="herois/guerreiro.html" data-path="herois/guerreiro.html">Abrir</a><button class="pill">Copiar</button></div>
+    <div class="it"><span style="font-size:28px">🔮</span><div><b>Mago</b><small></small></div><a class="pill" href="herois/mago.html" data-path="herois/mago.html">Abrir</a><button class="pill">Copiar</button></div>
+    <div class="it"><span style="font-size:28px">🗡️</span><div><b>Ladino</b><small></small></div><a class="pill" href="herois/ladino.html" data-path="herois/ladino.html">Abrir</a><button class="pill">Copiar</button></div>
+    <div class="it"><span style="font-size:28px">✨</span><div><b>Clériga</b><small></small></div><a class="pill" href="herois/clerigo.html" data-path="herois/clerigo.html">Abrir</a><button class="pill">Copiar</button></div>
+  </details>
+  <details><summary>Monstros (4)</summary>
+    <div class="it"><span style="font-size:28px">👺</span><div><b>Goblin</b><small></small></div><a class="pill" href="monstros/goblin.html" data-path="monstros/goblin.html">Abrir</a><button class="pill">Copiar</button></div>
+    <div class="it"><span style="font-size:28px">👹</span><div><b>Orc</b><small></small></div><a class="pill" href="monstros/orc.html" data-path="monstros/orc.html">Abrir</a><button class="pill">Copiar</button></div>
+    <div class="it"><span style="font-size:28px">💀</span><div><b>Esqueleto</b><small></small></div><a class="pill" href="monstros/esqueleto.html" data-path="monstros/esqueleto.html">Abrir</a><button class="pill">Copiar</button></div>
+    <div class="it"><span style="font-size:28px">🐉</span><div><b>Dragão Ancião</b><small></small></div><a class="pill" href="monstros/dragao.html" data-path="monstros/dragao.html">Abrir</a><button class="pill">Copiar</button></div>
+  </details>
+  <details><summary>Itens (4)</summary>
+    <div class="it"><span style="font-size:28px">🧪</span><div><b>Poção de Cura</b><small></small></div><a class="pill" href="itens/pocao.html" data-path="itens/pocao.html">Abrir</a><button class="pill">Copiar</button></div>
+    <div class="it"><span style="font-size:28px">⚔️</span><div><b>Espada Flamejante</b><small></small></div><a class="pill" href="itens/espada.html" data-path="itens/espada.html">Abrir</a><button class="pill">Copiar</button></div>
+    <div class="it"><span style="font-size:28px">🔰</span><div><b>Escudo Rúnico</b><small></small></div><a class="pill" href="itens/escudo.html" data-path="itens/escudo.html">Abrir</a><button class="pill">Copiar</button></div>
+    <div class="it"><span style="font-size:28px">🗝️</span><div><b>Chave Antiga</b><small></small></div><a class="pill" href="itens/chave.html" data-path="itens/chave.html">Abrir</a><button class="pill">Copiar</button></div>
+  </details>
+  <details><summary>Eventos (4)</summary>
+    <div class="it"><span style="font-size:28px">🎁</span><div><b>Baú do Tesouro</b><small></small></div><a class="pill" href="eventos/bau.html" data-path="eventos/bau.html">Abrir</a><button class="pill">Copiar</button></div>
+    <div class="it"><span style="font-size:28px">🕳️</span><div><b>Armadilha</b><small></small></div><a class="pill" href="eventos/armadilha.html" data-path="eventos/armadilha.html">Abrir</a><button class="pill">Copiar</button></div>
+    <div class="it"><span style="font-size:28px">🧙</span><div><b>Mercador</b><small></small></div><a class="pill" href="eventos/mercador.html" data-path="eventos/mercador.html">Abrir</a><button class="pill">Copiar</button></div>
+    <div class="it"><span style="font-size:28px">⛲</span><div><b>Fonte Mágica</b><small></small></div><a class="pill" href="eventos/fonte.html" data-path="eventos/fonte.html">Abrir</a><button class="pill">Copiar</button></div>
+  </details>
+</section>
+</main>
+<script src="assets/magic.js"></script>
+<script>
+document.querySelectorAll('.it').forEach(function(it){
+  var a=it.querySelector('a'),url=new URL(a.dataset.path,location.href).href;
+  it.querySelector('small').textContent=url;
+  var b=it.querySelector('button');
+  b.onclick=function(){
+    (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){b.textContent='Copiado'},function(){b.textContent='Selecione o link'});
+    setTimeout(function(){b.textContent='Copiar'},1400);
+  };
+});
+</script>
+</body>
+</html>

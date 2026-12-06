@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0820">
+<title>Orc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body style="--accent:#ff7a8a">
+<main>
+<article class="card" data-cat="monstros" data-tipo="orc" data-posse="1">
+  <a class="close" href="../index.html" aria-label="Fechar">×</a>
+  <div class="orb" aria-hidden="true">👹</div>
+  <div class="cat">Monstros</div>
+  <h1>Orc</h1>
+  <div class="sub">Elite</div>
+  <div class="posse" id="posse"></div>
+  <div class="hp" id="hp" hidden><div class="line"><span>Vida</span><span id="ht"></span></div><div class="bar"><i id="hf"></i></div>
+    <div class="ctl" id="ctl" hidden><button class="pill" data-d="-5">−5</button><button class="pill" data-d="-1">−1</button><button class="pill" data-d="1">+1</button><button class="pill" data-d="5">+5</button></div></div>
+  <div class="stats"><div class="stat"><b>8</b><span>Ataque</span></div><div class="stat"><b>5</b><span>Defesa</span></div><div class="stat"><b>28</b><span>Vida máx.</span></div></div>
+  <div class="sec"><h3>Habilidades</h3><ul><li>Golpe brutal: ignora 2 de defesa</li></ul></div>
+  <div class="sec"><h3>História</h3><p>Luta por honra e por comida, nessa ordem.</p></div>
+  <div class="action"><button class="main" id="d">Rolar d20</button><output id="o" aria-live="polite">–</output></div>
+</article>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="../assets/config.js"></script>
+<script src="../assets/api.js"></script>
+<script src="../assets/magic.js"></script>
+<script src="../assets/ficha.js"></script>
+</body>
+</html>

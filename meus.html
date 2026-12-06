@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Meus bonecos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body style="--accent:#b79cff">
+<main>
+<section class="admin"><h2 id="oi">Meus bonecos</h2><p class="hint">Escaneie a tag de um boneco para pegar um novo.</p>
+<div class="msg" id="msg">Carregando...</div><div id="lista"></div>
+<div class="top" style="display:flex;gap:8px;margin-top:14px"><a class="pill" id="adm" href="gravar.html" hidden>Gravar tags</a><button class="pill" id="sair">Sair</button></div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/catalogo.js"></script>
+<script src="assets/magic.js"></script>
+<script>
+function say(t){document.getElementById('msg').textContent=t}
+(async function(){
+  if(!window.sb)return say('Preencha assets/config.js com os dados do Supabase.');
+  var s=(await sb.auth.getSession()).data.session;
+  if(!s){location.href='login.html?volta=meus.html';return}
+  document.getElementById('sair').onclick=async function(){await sb.auth.signOut();location.href='login.html'};
+  var p=await sb.from('perfis').select('nome').eq('id',s.user.id).maybeSingle();
+  if(p.data)document.getElementById('oi').textContent='Olá, '+p.data.nome;
+  var a=await sb.rpc('is_admin');if(a.data)document.getElementById('adm').hidden=false;
+  var r=await sb.from('bonecos').select('id,categoria,tipo,vida,vida_max').eq('dono',s.user.id).order('criado_em');
+  var L=document.getElementById('lista');
+  if(r.error)return say(r.error.message);
+  say(r.data.length?r.data.length+' boneco(s):':'Você ainda não tem bonecos.');
+  r.data.forEach(function(b){var c=CATALOGO[b.categoria+'/'+b.tipo]||{nome:b.tipo,emoji:'❔'};
+    var it=document.createElement('div');it.className='it';
+    var e=document.createElement('span');e.style.fontSize='28px';e.textContent=c.emoji;
+    var d=document.createElement('div'),n=document.createElement('b');n.textContent=c.nome;
+    var sm=document.createElement('small');sm.textContent=b.vida_max?('Vida '+b.vida+' / '+b.vida_max):c.cat;
+    var l=document.createElement('a');l.className='pill';l.textContent='Abrir';l.href=b.categoria+'/'+b.tipo+'.html?id='+b.id;
+    d.append(n,sm);it.append(e,d,l);L.append(it)});
+})();
+</script>
+</body>
+</html>

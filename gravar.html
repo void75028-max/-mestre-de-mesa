@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gravar tags</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body style="--accent:#b79cff">
+<main>
+<section class="admin"><h2>Gravar tags</h2><p class="hint">Só administrador. Use o Chrome no Android. Crie o boneco, anote o código na base e grave a tag.</p>
+<div class="msg" id="msg" aria-live="polite">Verificando conta...</div>
+<div id="novo" class="msg ok" hidden></div>
+<div id="lista" hidden><details><summary>Heróis</summary><div class="it" data-cat="herois" data-tipo="guerreiro" data-vida="30"><span style="font-size:28px">🛡️</span><div><b>Guerreiro</b><small>Cria um boneco novo com código único</small></div><button class="pill">Criar</button></div><div class="it" data-cat="herois" data-tipo="mago" data-vida="18"><span style="font-size:28px">🔮</span><div><b>Mago</b><small>Cria um boneco novo com código único</small></div><button class="pill">Criar</button></div><div class="it" data-cat="herois" data-tipo="ladino" data-vida="22"><span style="font-size:28px">🗡️</span><div><b>Ladino</b><small>Cria um boneco novo com código único</small></div><button class="pill">Criar</button></div><div class="it" data-cat="herois" data-tipo="clerigo" data-vida="24"><span style="font-size:28px">✨</span><div><b>Clériga</b><small>Cria um boneco novo com código único</small></div><button class="pill">Criar</button></div></details><details><summary>Monstros</summary><div class="it" data-cat="monstros" data-tipo="goblin" data-vida="10"><span style="font-size:28px">👺</span><div><b>Goblin</b><small>Cria um boneco novo com código único</small></div><button class="pill">Criar</button></div><div class="it" data-cat="monstros" data-tipo="orc" data-vida="28"><span style="font-size:28px">👹</span><div><b>Orc</b><small>Cria um boneco novo com código único</small></div><button class="pill">Criar</button></div><div class="it" data-cat="monstros" data-tipo="esqueleto" data-vida="14"><span style="font-size:28px">💀</span><div><b>Esqueleto</b><small>Cria um boneco novo com código único</small></div><button class="pill">Criar</button></div><div class="it" data-cat="monstros" data-tipo="dragao" data-vida="80"><span style="font-size:28px">🐉</span><div><b>Dragão Ancião</b><small>Cria um boneco novo com código único</small></div><button class="pill">Criar</button></div></details><details><summary>Itens</summary><div class="it" data-cat="itens" data-tipo="pocao" data-vida="0"><span style="font-size:28px">🧪</span><div><b>Poção de Cura</b><small>Cria um boneco novo com código único</small></div><button class="pill">Criar</button></div><div class="it" data-cat="itens" data-tipo="espada" data-vida="0"><span style="font-size:28px">⚔️</span><div><b>Espada Flamejante</b><small>Cria um boneco novo com código único</small></div><button class="pill">Criar</button></div><div class="it" data-cat="itens" data-tipo="escudo" data-vida="0"><span style="font-size:28px">🔰</span><div><b>Escudo Rúnico</b><small>Cria um boneco novo com código único</small></div><button class="pill">Criar</button></div><div class="it" data-cat="itens" data-tipo="chave" data-vida="0"><span style="font-size:28px">🗝️</span><div><b>Chave Antiga</b><small>Cria um boneco novo com código único</small></div><button class="pill">Criar</button></div></details></div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/catalogo.js"></script>
+<script src="assets/magic.js"></script>
+<script>
+function say(t,c){var m=document.getElementById('msg');m.textContent=t;m.className='msg'+(c?' '+c:'')}
+(async function(){
+  if(!window.sb)return say('Preencha assets/config.js com os dados do Supabase.','err');
+  var s=(await sb.auth.getSession()).data.session;
+  if(!s){location.href='login.html?volta=meus.html';return}
+  var a=await sb.rpc('is_admin');
+  if(!a.data)return say('Esta conta não é administradora (veja o passo 5 no supabase.sql).','err');
+  say('Escolha a peça para criar um boneco novo.');document.getElementById('lista').hidden=false;
+})();
+document.querySelectorAll('.it').forEach(function(it){it.querySelector('button').onclick=async function(){
+  var x=await sb.rpc('criar_boneco',{p_categoria:it.dataset.cat,p_tipo:it.dataset.tipo,p_vida_max:+it.dataset.vida});
+  if(x.error)return say(x.error.message,'err');
+  var r=x.data[0],url=new URL(it.dataset.cat+'/'+it.dataset.tipo+'.html?id='+r.out_id,location.href).href;
+  var box=document.getElementById('novo');box.hidden=false;box.replaceChildren();
+  var p=document.createElement('p');p.textContent='Boneco '+r.out_id+' criado. CÓDIGO DE POSSE: '+r.out_codigo+' (anote na base do boneco, não aparece de novo aqui).';
+  var b=document.createElement('button');b.className='main';b.textContent='Gravar na tag';
+  b.onclick=async function(){
+    if(!('NDEFReader' in window))return say('Este navegador não grava tags. Use o Chrome no Android.','err');
+    say('Encoste a tag no celular...');
+    try{await new NDEFReader().write({records:[{recordType:'url',data:url}]});say('Tag gravada! Cole no boneco '+r.out_id+'.','ok')}
+    catch(e){say('Não consegui gravar: '+(e&&e.message?e.message:e),'err')}};
+  box.append(p,b);
+}});
+</script>
+</body>
+</html>

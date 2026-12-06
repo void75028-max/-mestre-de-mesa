@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Entrar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body style="--accent:#b79cff">
+<main>
+<article class="card"><div class="orb">🔑</div><h1>Entrar</h1><div class="sub">Sua conta guarda os seus bonecos</div>
+<div class="posse"><div class="msg" id="msg" aria-live="polite">Entre ou crie uma conta.</div>
+<input class="t" id="nome" placeholder="Seu nome (só para criar conta)"><br>
+<input class="t" id="email" type="email" placeholder="E-mail" autocomplete="email"><br>
+<input class="t" id="senha" type="password" placeholder="Senha (mín. 6)" autocomplete="current-password"><br>
+<button class="main" id="entrar">Entrar</button><button class="pill" id="criar" style="flex:none;padding:12px 18px">Criar conta</button></div></article>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/catalogo.js"></script>
+<script src="assets/magic.js"></script>
+<script>
+var q=new URLSearchParams(location.search),v=q.get('volta')||'meus.html';
+if(!/^(meus\.html|[a-z]+\/[a-z0-9_-]+\.html(\?id=[A-Z0-9]+)?)$/i.test(v))v='meus.html';
+function say(t,c){var m=document.getElementById('msg');m.textContent=t;m.className='msg'+(c?' '+c:'')}
+function val(i){return document.getElementById(i).value.trim()}
+if(!window.sb)say('Preencha assets/config.js com os dados do Supabase.','err');
+else sb.auth.getSession().then(function(r){if(r.data.session)location.href=v});
+async function ir(criar){
+  if(!window.sb)return;
+  if(!val('email')||val('senha').length<6)return say('Informe e-mail e senha de pelo menos 6 caracteres.','err');
+  var r=criar?await sb.auth.signUp({email:val('email'),password:val('senha'),options:{data:{nome:val('nome')}}})
+             :await sb.auth.signInWithPassword({email:val('email'),password:val('senha')});
+  if(r.error)return say(r.error.message,'err');
+  if(!r.data.session)return say('Conta criada. Confirme o e-mail e depois entre.','ok');
+  location.href=v;
+}
+document.getElementById('entrar').onclick=function(){ir(false)};
+document.getElementById('criar').onclick=function(){ir(true)};
+</script>
+</body>
+</html>
